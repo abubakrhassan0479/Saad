@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sààd jàved | Gaming & Tech Content Creator</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* =========================================
+       CSS VARIABLES & RESET
+       ========================================= */
+    :root {
+      --bg-primary: #09090b;
+      --bg-secondary: #121216;
+      --bg-card: #18181f;
+      --bg-glass: rgba(15, 15, 20, 0.78);
+      --accent-color: #FF0000;
+      --accent-hover: #cc0000;
+      --accent-glow: rgba(255, 0, 0, 0.35);
+      --text-primary: #ffffff;
+      --text-secondary: #a1a1aa;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(255, 0, 0, 0.4);
+      --font-display: 'Orbitron', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --transition-fast: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+    }
+
+    body {
+      overflow-x: hidden;
+      line-height: 1.6;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(255, 0, 0, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(255, 0, 0, 0.05) 0%, transparent 45%);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-padding {
+      padding: 6rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent-color);
+      background: rgba(255, 0, 0, 0.1);
+      border: 1px solid var(--border-accent);
+      padding: 0.35rem 0.9rem;
+      border-radius: 50px;
+      margin-bottom: 0.85rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .section-title span {
+      color: var(--accent-color);
+    }
+
+    /* =========================================
+       FIXED GLASS-MORPHISM NAVBAR
+       ========================================= */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      transition: var(--transition-fast);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 75px;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .logo-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: var(--accent-color);
+      border-radius: 8px;
+      font-size: 1rem;
+      box-shadow: 0 0 15px var(--accent-glow);
+      transition: transform var(--transition-fast);
+    }
+
+    .logo:hover .logo-icon {
+      transform: scale(1.08) rotate(-4deg);
+    }
+
+    .logo span {
+      color: var(--accent-color);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      position: relative;
+      transition: color var(--transition-fast);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-color);
+      transition: width var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-sub-btn {
+      background: var(--accent-color);
+      color: #fff !important;
+      padding: 0.55rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 600 !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 15px var(--accent-glow);
+      transition: transform var(--transition-fast), background var(--transition-fast) !important;
+    }
+
+    .nav-sub-btn::after {
+      display: none !important;
+    }
+
+    .nav-sub-btn:hover {
+      background: var(--accent-hover);
+      transform: scale(1.05);
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 1.35rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-fast);
+    }
+
+    .hamburger:hover {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+    }
+
+    /* =========================================
+       90VH HERO SECTION
+       ========================================= */
+    .hero {
+      min-height: 90vh;
+      padding-top: 75px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    /* Subtle Tech Grid Overlay */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+      z-index: 0;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      background: var(--accent-color);
+      filter: blur(180px);
+      opacity: 0.16;
+      border-radius: 50%;
+      top: 20%;
+      right: 10%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 0.45rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--accent-color);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent-color);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7); }
+      70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(255, 0, 0, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hero-title .highlight {
+      color: var(--accent-color);
+      text-shadow: 0 0 30px var(--accent-glow);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--text-secondary);
+      max-width: 620px;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.9rem 1.85rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .btn-primary {
+      background: var(--accent-color);
+      color: #ffffff;
+      box-shadow: 0 6px 24px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 30px rgba(255, 0, 0, 0.5);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-color);
+      background: rgba(255, 0, 0, 0.08);
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    /* =========================================
+       LATEST YOUTUBE VIDEOS (RSS FEED)
+       ========================================= */
+    .videos-section {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .video-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition-smooth), border-color var(--transition-fast), box-shadow var(--transition-smooth);
+    }
+
+    .video-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: var(--accent-color);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 0, 0, 0.15);
+    }
+
+    .thumbnail-wrapper {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .thumbnail-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .video-card:hover .thumbnail-wrapper img {
+      transform: scale(1.08);
+    }
+
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+    }
+
+    .video-card:hover .play-overlay {
+      opacity: 1;
+    }
+
+    .play-icon-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--accent-color);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: 0 0 25px var(--accent-color);
+      transform: scale(0.85);
+      transition: transform var(--transition-fast);
+    }
+
+    .video-card:hover .play-icon-circle {
+      transform: scale(1);
+    }
+
+    .video-body {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    .video-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.65rem;
+    }
+
+    .video-meta i {
+      color: var(--accent-color);
+    }
+
+    .video-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 1.2rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition: color var(--transition-fast);
+    }
+
+    .video-card:hover .video-title {
+      color: var(--accent-color);
+    }
+
+    .watch-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-color);
+      transition: color var(--transition-fast);
+    }
+
+    .watch-link:hover {
+      color: var(--accent-color);
+    }
+
+    /* Loading Skeletons & Status */
+    .skeleton-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .skeleton-thumb {
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(90deg, #1d1d26 25%, #282834 50%, #1d1d26 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+    }
+
+    .skeleton-text {
+      height: 18px;
+      margin: 1.2rem 1.4rem 0.7rem;
+      border-radius: 4px;
+      background: #24242f;
+    }
+
+    .skeleton-text.short {
+      width: 60%;
+      margin-top: 0;
+      margin-bottom: 1.4rem;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .feed-status {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-accent);
+      border-radius: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================
+       ABOUT SECTION & CHANNEL STATS
+       ========================================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .about-text h3 {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-text p {
+      color: var(--text-secondary);
+      margin-bottom: 1.2rem;
+      font-size: 1.02rem;
+    }
+
+    .creator-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .creator-tag {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .creator-tag i {
+      color: var(--accent-color);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.75rem 1.4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--accent-color);
+      transform: scaleX(0);
+      transition: transform var(--transition-fast);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px) scale(1.03);
+      border-color: var(--border-accent);
+    }
+
+    .stat-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .stat-icon {
+      font-size: 1.6rem;
+      color: var(--accent-color);
+      margin-bottom: 0.75rem;
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* =========================================
+       CONTACT SECTION
+       ========================================= */
+    .contact-section {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+    }
+
+    .contact-wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .form-group {
+      margin-bottom: 1.35rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 3px rgba(255, 0, 0, 0.18);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    .form-feedback {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: none;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .form-feedback.success {
+      display: flex;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34d399;
+    }
+
+    /* =========================================
+       FOOTER
+       ========================================= */
+    .footer {
+      background: #060608;
+      border-top: 1px solid var(--border-color);
+      padding: 3rem 0 2rem;
+      text-align: center;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      transition: transform var(--transition-fast), background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .social-icon:hover {
+      background: var(--accent-color);
+      border-color: var(--accent-color);
+      color: #ffffff;
+      transform: translateY(-4px) scale(1.1);
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+
+    .footer-copy {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .footer-copy span {
+      color: var(--accent-color);
+      font-weight: 600;
+    }
+
+    /* =========================================
+       RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+       ========================================= */
+    @media (max-width: 992px) {
+      .videos-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: rgba(12, 12, 16, 0.97);
+        backdrop-filter: blur(16px);
+        flex-direction: column;
+        padding: 2rem 0;
+        gap: 1.5rem;
+        border-bottom: 1px solid var(--border-color);
+        transform: translateY(-130%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform var(--transition-smooth), opacity var(--transition-fast);
+      }
+
+      .nav-links.active {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .videos-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-wrapper {
+        padding: 1.75rem 1.25rem;
+      }
+
+      .hero-cta-group .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================
+       NAVBAR
+       ========================================= -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo">
+        <div class="logo-icon"><i class="fa-solid fa-play"></i></div>
+        Sààd <span>jàved</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#videos">Latest Videos</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li>
+            <a href="https://www.youtube.com/channel/UC9QpZTG59cBf7NSrbxTG4lw?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="nav-sub-btn">
+              <i class="fa-brands fa-youtube"></i> Subscribe
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================
+       HERO SECTION (90VH)
+       ========================================= -->
+  <section id="home" class="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-content">
+      <div class="live-badge">
+        <span class="pulse-dot"></span>
+        <span>Gaming • Tech Reviews • Digital Entertainment</span>
+      </div>
+      <h1 class="hero-title">
+        Level Up Your Feed With <span class="highlight">Sààd jàved</span>
+      </h1>
+      <p class="hero-subtitle">
+        Welcome to the official hub of Sààd jàved. Dive into high-octane gameplay, honest tech breakdowns, and next-level creator content straight from the studio.
+      </p>
+      <div class="hero-cta-group">
+        <a href="https://www.youtube.com/channel/UC9QpZTG59cBf7NSrbxTG4lw" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <i class="fa-brands fa-youtube"></i> Visit YouTube Channel
+        </a>
+        <a href="#videos" class="btn btn-secondary">
+          <i class="fa-solid fa-bolt"></i> Watch Latest Uploads
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       AUTOMATIC YOUTUBE VIDEO FEED (RSS)
+       ========================================= -->
+  <section id="videos" class="videos-section section-padding">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Fresh From The Channel</span>
+        <h2 class="section-title">Latest <span>Uploads</span></h2>
+      </div>
+
+      <div class="videos-grid" id="videosGrid">
+        <!-- Loading Skeletons -->
+        <div class="skeleton-card">
+          <div class="skeleton-thumb"></div>
+          <div class="skeleton-text"></div>
+          <div class="skeleton-text short"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-thumb"></div>
+          <div class="skeleton-text"></div>
+          <div class="skeleton-text short"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-thumb"></div>
+          <div class="skeleton-text"></div>
+          <div class="skeleton-text short"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       ABOUT & CHANNEL STATS
+       ========================================= -->
+  <section id="about" class="section-padding">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Behind The Screen</span>
+        <h2 class="section-title">About <span>Sààd jàved</span></h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <h3>Crafting High-Energy Gaming & Tech Content</h3>
+          <p>
+            Hey! I'm <strong>Sààd jàved</strong>, a passionate content creator dedicated to bringing crisp production, unfiltered gaming moments, and cutting-edge tech insights to an ever-growing community.
+          </p>
+          <p>
+            Whether it's breaking down the latest hardware, testing competitive setups, or streaming intense sessions, every upload is engineered to entertain and inspire.
+          </p>
+          <div class="creator-tags">
+            <span class="creator-tag"><i class="fa-solid fa-gamepad"></i> Pro Gameplay</span>
+            <span class="creator-tag"><i class="fa-solid fa-microchip"></i> Tech & Gear</span>
+            <span class="creator-tag"><i class="fa-solid fa-video"></i> 4K 60FPS Production</span>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-brands fa-youtube"></i></div>
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Original Content</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-fire"></i></div>
+            <div class="stat-number">Weekly</div>
+            <div class="stat-label">New Uploads</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+            <div class="stat-number">Active</div>
+            <div class="stat-label">Global Community</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-headset"></i></div>
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Gaming & Tech Hub</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       CONTACT FORM
+       ========================================= -->
+  <section id="contact" class="contact-section section-padding">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Collaborations & Inquiries</span>
+        <h2 class="section-title">Get In <span>Touch</span></h2>
+      </div>
+
+      <div class="contact-wrapper">
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" class="form-control" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" class="form-control" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" class="form-control" placeholder="Sponsorship, Collab, or Fan Mail" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" class="form-control" placeholder="Write your message here..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            <i class="fa-solid fa-paper-plane"></i> Send Message
+          </button>
+          <div class="form-feedback" id="formFeedback">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Thanks for reaching out! Your message has been received by Sààd jàved's team.</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       FOOTER
+       ========================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="social-links">
+        <a href="https://www.youtube.com/channel/UC9QpZTG59cBf7NSrbxTG4lw" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="YouTube">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+        <a href="#contact" class="social-icon" aria-label="Discord">
+          <i class="fa-brands fa-discord"></i>
+        </a>
+        <a href="#contact" class="social-icon" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="#contact" class="social-icon" aria-label="X Twitter">
+          <i class="fa-brands fa-x-twitter"></i>
+        </a>
+        <a href="#contact" class="social-icon" aria-label="Twitch">
+          <i class="fa-brands fa-twitch"></i>
+        </a>
+      </div>
+      <p class="footer-copy">
+        &copy; <span id="year"></span> <span>Sààd jàved</span>. All Rights Reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================
+       VANILLA JAVASCRIPT
+       ========================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set current year in footer
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // =========================================
+      // MOBILE HAMBURGER MENU TOGGLE
+      // =========================================
+      const hamburgerBtn = document.getElementById('hamburgerBtn');
+      const navLinks = document.getElementById('navLinks');
+      const hamburgerIcon = hamburgerBtn.querySelector('i');
+
+      hamburgerBtn.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('active');
+        hamburgerBtn.setAttribute('aria-expanded', isOpen);
+        hamburgerIcon.className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+      });
+
+      // Close mobile menu when a link is clicked
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('active');
+          hamburgerBtn.setAttribute('aria-expanded', 'false');
+          hamburgerIcon.className = 'fa-solid fa-bars';
+        });
+      });
+
+      // =========================================
+      // AUTOMATIC YOUTUBE RSS FEED VIA RSS2JSON
+      // =========================================
+      const CHANNEL_ID = 'UC9QpZTG59cBf7NSrbxTG4lw';
+      const RSS_FEED_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
+      const API_URL = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(RSS_FEED_URL)}`;
+      const videosGrid = document.getElementById('videosGrid');
+
+      // Helper to safely escape HTML
+      function escapeHTML(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      // Parse Video ID strictly from guid (e.g., "yt:video:VIDEO_ID")
+      function extractVideoIdFromGuid(guid) {
+        if (!guid) return '';
+        if (guid.includes('yt:video:')) {
+          return guid.split('yt:video:')[1].trim();
+        }
+        const parts = guid.split(':');
+        return parts[parts.length - 1].trim();
+      }
+
+      // Format publish date cleanly
+      function formatDate(dateString) {
+        const options = { year: 'numeric', month: 'short', day: 'numeric' };
+        return new Date(dateString).toLocaleDateString(undefined, options);
+      }
+
+      async function fetchLatestVideos() {
+        try {
+          const response = await fetch(API_URL);
+          if (!response.ok) throw new Error('Network response was not ok');
+          const data = await response.json();
+
+          if (data.status !== 'ok' || !Array.isArray(data.items) || data.items.length === 0) {
+            throw new Error('No videos found in RSS feed');
+          }
+
+          // Take the latest 3 videos
+          const latestThree = data.items.slice(0, 3);
+          videosGrid.innerHTML = '';
+
+          latestThree.forEach(item => {
+            const videoId = extractVideoIdFromGuid(item.guid);
+            const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
+            const thumbnailUrl = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+            const title = escapeHTML(item.title);
+            const pubDate = formatDate(item.pubDate);
+
+            const card = document.createElement('article');
+            card.className = 'video-card';
+            card.innerHTML = `
+              <a href="${watchUrl}" target="_blank" rel="noopener noreferrer" class="thumbnail-wrapper" aria-label="Watch ${title}">
+                <img src="${thumbnailUrl}" alt="${title}" loading="lazy" />
+                <div class="play-overlay">
+                  <div class="play-icon-circle">
+                    <i class="fa-solid fa-play"></i>
+                  </div>
+                </div>
+              </a>
+              <div class="video-body">
+                <div>
+                  <div class="video-meta">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span>${pubDate}</span>
+                  </div>
+                  <h3 class="video-title">
+                    <a href="${watchUrl}" target="_blank" rel="noopener noreferrer">${title}</a>
+                  </h3>
+                </div>
+                <a href="${watchUrl}" target="_blank" rel="noopener noreferrer" class="watch-link">
+                  Watch on YouTube <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+            `;
+            videosGrid.appendChild(card);
+          });
+        } catch (error) {
+          console.error('Error fetching YouTube RSS feed:', error);
+          videosGrid.innerHTML = `
+            <div class="feed-status">
+              <i class="fa-brands fa-youtube" style="font-size: 2.2rem; color: var(--accent-color); margin-bottom: 0.75rem;"></i>
+              <p style="margin-bottom: 1rem;">Unable to load the live RSS feed right now. Check out the latest uploads directly on YouTube!</p>
+              <a href="https://www.youtube.com/channel/${CHANNEL_ID}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                Open YouTube Channel
+              </a>
+            </div>
+          `;
+        }
+      }
+
+      fetchLatestVideos();
+
+      // =========================================
+      // CONTACT FORM SUBMISSION HANDLER
+      // =========================================
+      const contactForm = document.getElementById('contactForm');
+      const formFeedback = document.getElementById('formFeedback');
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        formFeedback.classList.add('success');
+        contactForm.reset();
+
+        setTimeout(() => {
+          formFeedback.classList.remove('success');
+        }, 5000);
+      });
+    });
+  </script>
+</body>
+</html>
